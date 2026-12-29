@@ -1,40 +1,67 @@
 # MNIST Model Comparison
 
-Proiectul acesta compara mai multe modele de Machine Learning pe datasetul MNIST,care contine imagini cu cifre scrise de mana.
+Comparison of three classical Machine Learning models on the MNIST handwritten-digit dataset, using a clean train / validation / test workflow in scikit-learn.
 
-Scopul acestui proiectului este clasificarea imaginilor in una dintre cele 10 clase posibile: cifrele de la 0 la 9.
+**Goal:** classify 28x28 grayscale images into one of 10 classes (digits 0-9) and find out which model generalizes best.
 
-## Modele folosite
-In proiectul acesta sunt comparate urmatoarele modele:
+## Models compared
 
-- K-Nearest Neighbors
-- Multi-Layer Perceptron
-- Support Vector Machine
+| Model | Tuned hyperparameters |
+|-------|-----------------------|
+| K-Nearest Neighbors (KNN) | number of neighbors, weighting |
+| Multi-Layer Perceptron (MLP) | hidden layer sizes, learning rate, regularization |
+| Support Vector Machine (SVM) | kernel, C, gamma |
 
-## Concepte utilizate
+*(Adjust the hyperparameter column to match what you pass to GridSearchCV in `main.py`.)*
 
-- impartirea datelor in train,validation si test
-- scalarea datelor
-- Pipeline in scikit-learn
-- GridSearchCV pentru alegerea hiperparametrilor
-- compararea modelelor pe setul de validare
-- evaluarea finala pe setul de test
-- accuracy
-- classification report
-- confusion matri
+## Methodology
+
+1. Load MNIST with `fetch_openml` (70,000 images, 784 features each).
+2. Split the data into **train / validation / test** sets.
+3. Scale the features (`StandardScaler`) inside a scikit-learn **Pipeline**, so no information from the validation or test data leaks into training.
+4. Tune each model's hyperparameters with **GridSearchCV**.
+5. Compare the tuned models on the **validation set** and pick the best one.
+6. Report the final performance of the chosen model once, on the **test set**.
+
+## Results
+
+| Model | Validation accuracy | Test accuracy |
+|-------|--------------------:|--------------:|
+| KNN   | XX.X% | XX.X% |
+| MLP   | XX.X% | XX.X% |
+| SVM   | XX.X% | XX.X% |
+
+**Best model:** XXX, with XX.X% test accuracy.
+
+The final model is also evaluated with a classification report (precision, recall, F1 per digit) and a confusion matrix.
+
+**Takeaways:** *(write 2-3 sentences, for example: which digits were confused most often, how the models differ in training time, and what trade-off you would make in practice.)*
 
 ## Dataset
-Proiectul foloseste datasetul MNIST incarcat prin functia `fetch_openml` din scikit-learn.
 
-Fiecare imagine are dimensiunea 28x28 pixeli, adica este reprezentata prin 784 de valori numerice.
+MNIST, loaded with `sklearn.datasets.fetch_openml`. Each image is 28x28 pixels, i.e. 784 numeric features, with a label from 0 to 9.
 
-## Structura proiectului
+## How to run
 
+```bash
+git clone https://github.com/AlbertApostol04/MNIST_Model_Comparison.git
+cd MNIST_Model_Comparison
+pip install -r requirements.txt
+python main.py
+```
 
-```text
-MNIST-Model-Comparison/
-│
+The first run downloads the dataset, and the grid search can take several minutes.
+
+## Project structure
+
+```
+MNIST_Model_Comparison/
 ├── main.py
 ├── README.md
 ├── requirements.txt
 └── .gitignore
+```
+
+## Tech stack
+
+Python, scikit-learn, NumPy, Matplotlib
